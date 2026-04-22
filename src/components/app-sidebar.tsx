@@ -29,7 +29,7 @@ export function AppSidebar(): JSX.Element {
     <Sidebar className="border-r shadow-soft">
       <SidebarHeader className="h-16 flex items-center px-4 border-b">
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-xl bg-royal flex items-center justify-center shadow-glow">
+          <div className="h-8 w-8 rounded-xl bg-royal flex items-center justify-center shadow-glow hover:rotate-6 transition-transform cursor-pointer">
             <Star className="h-4 w-4 text-white fill-white" />
           </div>
           <span className="text-lg font-bold tracking-tight text-royal">RoyalStay</span>
@@ -59,7 +59,7 @@ export function AppSidebar(): JSX.Element {
           <SidebarGroupLabel>Management</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={pathname === "/settings"}>
+              <SidebarMenuButton asChild isActive={pathname === "/settings"} className="rounded-xl">
                 <Link to="/settings"><Settings /> <span>Settings</span></Link>
               </SidebarMenuButton>
             </SidebarMenuItem>

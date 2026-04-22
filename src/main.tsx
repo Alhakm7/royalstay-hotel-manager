@@ -20,6 +20,7 @@ import { RoomsPage } from '@/pages/RoomsPage'
 import { BookingsPage } from '@/pages/BookingsPage'
 import { GuestsPage } from '@/pages/GuestsPage'
 import { OperationsPage } from '@/pages/OperationsPage'
+import { SettingsPage } from '@/pages/SettingsPage'
 const queryClient = new QueryClient();
 const router = createBrowserRouter([
   {
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
       { path: "/bookings", element: <BookingsPage /> },
       { path: "/guests", element: <GuestsPage /> },
       { path: "/operations", element: <OperationsPage /> },
+      { path: "/settings", element: <SettingsPage /> },
     ],
   },
 ]);

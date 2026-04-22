@@ -9,7 +9,8 @@ const resources = {
         bookings: "Bookings",
         guests: "Guests",
         operations: "Operations",
-        more: "More"
+        more: "More",
+        settings: "Settings"
       },
       status: {
         available: "Available",
@@ -22,7 +23,15 @@ const resources = {
         occupiedRooms: "Occupied",
         todayBookings: "Today's Bookings",
         dailyRevenue: "Daily Revenue",
-        weeklyRevenue: "Weekly Revenue Overlook"
+        weeklyRevenue: "Weekly Revenue"
+      },
+      operations: {
+        tasks: "Tasks",
+        priority: "Priority",
+        revenue: "Revenue",
+        high: "High",
+        medium: "Medium",
+        low: "Low"
       }
     }
   },
@@ -34,7 +43,8 @@ const resources = {
         bookings: "الحجوزات",
         guests: "الضيوف",
         operations: "العمليات",
-        more: "المزيد"
+        more: "المزيد",
+        settings: "الإعدادات"
       },
       status: {
         available: "متاح",
@@ -47,7 +57,15 @@ const resources = {
         occupiedRooms: "مشغول",
         todayBookings: "حجوزات اليوم",
         dailyRevenue: "الإيرادات اليومية",
-        weeklyRevenue: "نظرة عامة على الإيرادات الأسبوعية"
+        weeklyRevenue: "نظرة عامة على الإيرادات"
+      },
+      operations: {
+        tasks: "المهام",
+        priority: "الأولوية",
+        revenue: "الإيرادات",
+        high: "مرتفع",
+        medium: "متوسط",
+        low: "منخفض"
       }
     }
   },
@@ -59,7 +77,8 @@ const resources = {
         bookings: "Rezervasyonlar",
         guests: "Misafirler",
         operations: "Operasyonlar",
-        more: "Daha Fazla"
+        more: "Daha Fazla",
+        settings: "Ayarlar"
       },
       status: {
         available: "Müsait",
@@ -72,7 +91,15 @@ const resources = {
         occupiedRooms: "Dolu",
         todayBookings: "Bugünkü Rezervasyonlar",
         dailyRevenue: "Günlük Gelir",
-        weeklyRevenue: "Haftalık Gelir Görünümü"
+        weeklyRevenue: "Haftalık Gelir"
+      },
+      operations: {
+        tasks: "Görevler",
+        priority: "Öncelik",
+        revenue: "Gelir",
+        high: "Yüksek",
+        medium: "Orta",
+        low: "Düşük"
       }
     }
   }
