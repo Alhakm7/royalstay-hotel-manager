@@ -56,11 +56,11 @@ export function AppSidebar(): JSX.Element {
         </SidebarGroup>
         <SidebarSeparator />
         <SidebarGroup>
-          <SidebarGroupLabel>Management</SidebarGroupLabel>
+          <SidebarGroupLabel>{t("nav.more")}</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton asChild isActive={pathname === "/settings"} className="rounded-xl">
-                <Link to="/settings"><Settings /> <span>Settings</span></Link>
+                <Link to="/settings"><Settings /> <span>{t("nav.settings")}</span></Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

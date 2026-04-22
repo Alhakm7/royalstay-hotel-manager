@@ -29,7 +29,8 @@ const applicationTables = {
       v.literal("confirmed"),
       v.literal("pending"),
       v.literal("checked-in"),
-      v.literal("cancelled")
+      v.literal("cancelled"),
+      v.literal("checked-out")
     ),
     totalPrice: v.number(),
     deposit: v.number(),
