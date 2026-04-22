@@ -1,6 +1,6 @@
 # RoyalStay Manager
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Alhakm7/royalstay-hotel-manager)
 
 RoyalStay Manager is a production-ready full-stack application for secure file management. It features user authentication, file upload/download/delete/listing, and a responsive React frontend, all powered by Cloudflare Workers for the API layer, Convex for backend/database/storage/auth, and modern UI components.
 
@@ -93,7 +93,7 @@ RoyalStay Manager is a production-ready full-stack application for secure file m
 3. Update env vars in Cloudflare dashboard:
    - Go to Workers > Your Worker > Settings > Variables.
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Alhakm7/royalstay-hotel-manager)
 
 **Production Notes**:
 - Enable Workers Paid tier for high traffic.
