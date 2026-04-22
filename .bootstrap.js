@@ -77,7 +77,11 @@ function updateWranglerJsonc() {
 }
 
 function runSetupCommands() {
-    const commands = [];
+    const commands = [
+    "bun add i18next@^23.15.1",
+    "bun add react-i18next@^14.1.2",
+    "bun add -D vitest@^2.1.4"
+];
     
     if (commands.length === 0) {
         console.log('⊘ No setup commands to run');
