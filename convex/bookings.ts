@@ -20,6 +20,8 @@ export const getAvailableRooms = query({
       .query("rooms")
       .filter((q) => q.eq(q.field("type"), args.roomType))
       .collect();
+    // In a real app, we'd check against booking date overlaps here
+    // For now, we return rooms that are 'available'
     return allRooms.filter((r) => r.status === "available");
   },
 });
@@ -40,7 +42,7 @@ export const create = mutation({
   handler: async (ctx, args) => {
     const guestId = await ctx.db.insert("guests", {
       ...args.guest,
-      loyaltyPoints: 10,
+      loyaltyPoints: 0,
     });
     const bookingId = await ctx.db.insert("bookings", {
       guestId,
@@ -51,6 +53,7 @@ export const create = mutation({
       totalPrice: args.totalPrice,
       deposit: args.deposit,
     });
+    // Update room status
     await ctx.db.patch(args.roomId, { status: "occupied" });
     return bookingId;
   },
@@ -58,16 +61,14 @@ export const create = mutation({
 export const updateStatus = mutation({
   args: {
     id: v.id("bookings"),
-    status: v.union(v.literal("confirmed"), v.literal("pending"), v.literal("checked-in"), v.literal("cancelled"), v.literal("checked-out")),
+    status: v.union(v.literal("confirmed"), v.literal("pending"), v.literal("checked-in"), v.literal("cancelled")),
     roomId: v.optional(v.id("rooms")),
   },
   handler: async (ctx, args) => {
     await ctx.db.patch(args.id, { status: args.status });
     if (args.roomId) {
-      const roomStatus = 
-        args.status === "checked-in" ? "occupied" :
-        args.status === "checked-out" ? "cleaning" :
-        args.status === "cancelled" ? "available" : undefined;
+      const roomStatus = args.status === "checked-in" ? "occupied" : 
+                         args.status === "cancelled" ? "available" : undefined;
       if (roomStatus) {
         await ctx.db.patch(args.roomId, { status: roomStatus });
       }
