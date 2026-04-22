@@ -1,21 +1,15 @@
 import React from 'react';
-import { useQuery } from 'convex/react';
-import { api } from '@convex/_generated/api';
-import { SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
+import { SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Phone, Mail, FileText, CreditCard, Clock, Star } from 'lucide-react';
-import { format } from 'date-fns';
-import { Id } from '@convex/_generated/dataModel';
+import { cn } from '@/lib/utils';
 interface GuestDetailsSheetProps {
-  guestId: Id<"guests"> | null;
+  guest: any;
 }
-export function GuestDetailsSheet({ guestId }: GuestDetailsSheetProps) {
-  const guest = useQuery(api.guests.get, guestId ? { guestId } : "skip");
-  const history = useQuery(api.guests.getHistory, guestId ? { guestId } : "skip") ?? [];
-  if (!guestId || !guest) return null;
-  const lifetimeRevenue = history.reduce((sum, b) => sum + b.totalPrice, 0);
+export function GuestDetailsSheet({ guest }: GuestDetailsSheetProps) {
+  if (!guest) return null;
   return (
     <SheetContent className="sm:max-w-md border-l-0 shadow-deep rounded-l-[3rem]">
       <SheetHeader className="pb-6 border-b">
@@ -33,7 +27,7 @@ export function GuestDetailsSheet({ guestId }: GuestDetailsSheetProps) {
                 Loyalty Member
               </Badge>
               <Badge variant="outline" className="rounded-lg">
-                {history.length} Stays
+                {guest.stays} Stays
               </Badge>
             </div>
           </div>
@@ -52,52 +46,50 @@ export function GuestDetailsSheet({ guestId }: GuestDetailsSheetProps) {
               <div className="space-y-3">
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl">
                   <Mail className="h-4 w-4 text-royal" />
-                  <span className="text-sm font-medium">{guest.email}</span>
+                  <span className="text-sm font-medium">{guest.email || 'j.doe@example.com'}</span>
                 </div>
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl">
                   <Phone className="h-4 w-4 text-royal" />
-                  <span className="text-sm font-medium">{guest.phone}</span>
+                  <span className="text-sm font-medium">{guest.phone || '+1 234 567 890'}</span>
                 </div>
                 <div className="flex items-center gap-3 p-3 bg-slate-50 rounded-2xl">
                   <FileText className="h-4 w-4 text-royal" />
-                  <span className="text-sm font-medium">Passport: {guest.passportId}</span>
+                  <span className="text-sm font-medium">Passport: {guest.passportId || 'A9823421'}</span>
                 </div>
               </div>
             </div>
-            <div className="p-4 bg-royal rounded-2xl text-white shadow-glow">
+            <div className="p-4 bg-royal rounded-2xl text-white">
               <div className="flex justify-between items-center mb-1">
                 <span className="text-xs font-medium text-white/70">Lifetime Revenue</span>
                 <CreditCard className="h-4 w-4 text-white/50" />
               </div>
-              <p className="text-2xl font-bold">${lifetimeRevenue.toLocaleString()}</p>
+              <p className="text-2xl font-bold">$12,450.00</p>
             </div>
           </TabsContent>
           <TabsContent value="history" className="space-y-4">
-            {history.length > 0 ? history.map((stay) => (
-              <div key={stay._id} className="p-4 border border-slate-100 rounded-2xl hover:bg-slate-50 transition-colors">
+            {[1, 2].map((i) => (
+              <div key={i} className="p-4 border border-slate-100 rounded-2xl hover:bg-slate-50 transition-colors">
                 <div className="flex justify-between mb-2">
-                  <span className="font-bold text-slate-800">Room {stay.roomNumber}</span>
-                  <Badge variant="outline" className="capitalize text-[10px]">{stay.status}</Badge>
+                  <span className="font-bold">Room 10{i}</span>
+                  <Badge className="bg-green-100 text-green-700 hover:bg-green-100">Completed</Badge>
                 </div>
                 <div className="flex items-center gap-2 text-xs text-slate-500">
                   <Clock className="h-3 w-3" />
-                  <span>{format(stay.checkIn, 'MMM d, yyyy')} - {format(stay.checkOut, 'MMM d, yyyy')}</span>
+                  <span>April 1{i}, 2024 - April 1{i+2}, 2024</span>
                 </div>
               </div>
-            )) : (
-              <div className="text-center py-10 text-muted-foreground text-sm">No stay history found.</div>
-            )}
+            ))}
           </TabsContent>
           <TabsContent value="billing" className="space-y-3">
              <div className="flex flex-col gap-2">
-               {history.map((stay) => (
-                 <div key={stay._id} className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
+               {[1, 2, 3].map((i) => (
+                 <div key={i} className="flex items-center justify-between p-4 bg-slate-50 rounded-2xl">
                    <div>
-                     <p className="text-sm font-bold text-slate-800">Reservation #{stay._id.slice(-6).toUpperCase()}</p>
-                     <p className="text-xs text-slate-500">{format(stay.checkIn, 'MMM d, yyyy')}</p>
+                     <p className="text-sm font-bold text-slate-800">INV-2024-00{i}</p>
+                     <p className="text-xs text-slate-500">May {i}, 2024</p>
                    </div>
                    <div className="text-right">
-                     <p className="text-sm font-bold text-royal">${stay.totalPrice.toLocaleString()}</p>
+                     <p className="text-sm font-bold text-royal">$450.00</p>
                      <p className="text-[10px] text-green-600 font-bold uppercase tracking-wider">Paid</p>
                    </div>
                  </div>

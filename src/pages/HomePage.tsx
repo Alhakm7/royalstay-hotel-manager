@@ -1,8 +1,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bed, Calendar, CreditCard, Users, TrendingUp } from 'lucide-react';
+import { Bed, Calendar, CreditCard, Users, TrendingUp, Briefcase } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
+import { cn } from "@/lib/utils";
 const mockChartData = [
   { name: 'Mon', revenue: 4000 },
   { name: 'Tue', revenue: 3000 },
@@ -61,7 +62,7 @@ export function HomePage() {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
                 <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
                 <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 12}} />
-                <Tooltip 
+                <Tooltip
                   contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}
                   cursor={{ stroke: '#2563EB', strokeWidth: 2 }}
                 />
@@ -97,4 +98,3 @@ export function HomePage() {
     </div>
   );
 }
-import { cn } from "@/lib/utils";

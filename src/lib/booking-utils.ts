@@ -1,5 +1,5 @@
 import { differenceInDays, format } from "date-fns";
-export type BookingStatus = 'confirmed' | 'pending' | 'checked-in' | 'cancelled' | 'checked-out';
+export type BookingStatus = 'confirmed' | 'pending' | 'checked-in' | 'cancelled';
 export function calculateNights(checkIn: Date, checkOut: Date): number {
   const nights = differenceInDays(checkOut, checkIn);
   return nights > 0 ? nights : 0;
