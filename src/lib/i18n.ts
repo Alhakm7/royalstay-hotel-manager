@@ -9,8 +9,7 @@ const resources = {
         bookings: "Bookings",
         guests: "Guests",
         operations: "Operations",
-        more: "More",
-        settings: "Settings"
+        more: "More"
       },
       status: {
         available: "Available",
@@ -23,15 +22,7 @@ const resources = {
         occupiedRooms: "Occupied",
         todayBookings: "Today's Bookings",
         dailyRevenue: "Daily Revenue",
-        weeklyRevenue: "Weekly Revenue"
-      },
-      operations: {
-        tasks: "Tasks",
-        priority: "Priority",
-        revenue: "Revenue",
-        high: "High",
-        medium: "Medium",
-        low: "Low"
+        weeklyRevenue: "Weekly Revenue Overlook"
       }
     }
   },
@@ -43,8 +34,7 @@ const resources = {
         bookings: "الحجوزات",
         guests: "الضيوف",
         operations: "العمليات",
-        more: "المزيد",
-        settings: "الإعدادات"
+        more: "المزيد"
       },
       status: {
         available: "متاح",
@@ -57,15 +47,7 @@ const resources = {
         occupiedRooms: "مشغول",
         todayBookings: "حجوزات اليوم",
         dailyRevenue: "الإيرادات اليومية",
-        weeklyRevenue: "نظرة عامة على الإيرادات"
-      },
-      operations: {
-        tasks: "المهام",
-        priority: "الأولوية",
-        revenue: "الإيرادات",
-        high: "مرتفع",
-        medium: "متوسط",
-        low: "منخفض"
+        weeklyRevenue: "نظرة عامة على الإيرادات الأسبوعية"
       }
     }
   },
@@ -77,8 +59,7 @@ const resources = {
         bookings: "Rezervasyonlar",
         guests: "Misafirler",
         operations: "Operasyonlar",
-        more: "Daha Fazla",
-        settings: "Ayarlar"
+        more: "Daha Fazla"
       },
       status: {
         available: "Müsait",
@@ -91,15 +72,7 @@ const resources = {
         occupiedRooms: "Dolu",
         todayBookings: "Bugünkü Rezervasyonlar",
         dailyRevenue: "Günlük Gelir",
-        weeklyRevenue: "Haftalık Gelir"
-      },
-      operations: {
-        tasks: "Görevler",
-        priority: "Öncelik",
-        revenue: "Gelir",
-        high: "Yüksek",
-        medium: "Orta",
-        low: "Düşük"
+        weeklyRevenue: "Haftalık Gelir Görünümü"
       }
     }
   }

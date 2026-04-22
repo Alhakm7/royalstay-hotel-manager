@@ -1,7 +1,7 @@
-/* This is a demo sidebar. **COMPULSORY** Edit this file to customize the sidebar OR remove it from appLayout OR don't use appLayout at all */
 import React from "react";
-import { Home, Layers, Compass, Star, Settings, LifeBuoy } from "lucide-react";
+import { Home, Bed, Calendar, Users, Briefcase, Settings, Star } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   Sidebar,
   SidebarContent,
@@ -9,62 +9,65 @@ import {
   SidebarGroup,
   SidebarHeader,
   SidebarSeparator,
-  SidebarInput,
   SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarMenuAction,
   SidebarMenuBadge,
 } from "@/components/ui/sidebar";
-
-const navItems = [
-  { label: "Home", path: "/", icon: Home },
-  { label: "About", path: "/about", icon: Compass },
-];
-
 export function AppSidebar(): JSX.Element {
   const { pathname } = useLocation();
-
+  const { t } = useTranslation();
+  const navItems = [
+    { label: t("nav.home"), path: "/", icon: Home },
+    { label: t("nav.bookings"), path: "/bookings", icon: Calendar },
+    { label: t("nav.rooms"), path: "/rooms", icon: Bed },
+    { label: t("nav.guests"), path: "/guests", icon: Users },
+    { label: t("nav.operations"), path: "/operations", icon: Briefcase },
+  ];
   return (
-    <Sidebar>
-      <SidebarHeader>
-        <div className="flex items-center gap-2 px-2 py-1">
-          <div className="h-6 w-6 rounded-md bg-gradient-to-br from-indigo-500 to-purple-500" />
-          <span className="text-sm font-medium">Demo Sidebar</span>
+    <Sidebar className="border-r shadow-soft">
+      <SidebarHeader className="h-16 flex items-center px-4 border-b">
+        <div className="flex items-center gap-3">
+          <div className="h-8 w-8 rounded-xl bg-royal flex items-center justify-center shadow-glow">
+            <Star className="h-4 w-4 text-white fill-white" />
+          </div>
+          <span className="text-lg font-bold tracking-tight text-royal">RoyalStay</span>
         </div>
-        <SidebarInput placeholder="Search" />
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu>
             {navItems.map((item) => (
               <SidebarMenuItem key={item.path}>
-                <SidebarMenuButton asChild isActive={pathname === item.path}>
-                  <Link to={item.path}><item.icon /> <span>{item.label}</span></Link>
+                <SidebarMenuButton 
+                  asChild 
+                  isActive={pathname === item.path}
+                  className="rounded-xl transition-all duration-200"
+                >
+                  <Link to={item.path}>
+                    <item.icon className={pathname === item.path ? "text-royal" : ""} /> 
+                    <span className={pathname === item.path ? "font-bold" : ""}>{item.label}</span>
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
         </SidebarGroup>
-
         <SidebarSeparator />
-
         <SidebarGroup>
-          <SidebarGroupLabel>Quick Links</SidebarGroupLabel>
+          <SidebarGroupLabel>Management</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={pathname === "/"}>
-                <Link to="/"><Star /> <span>Starred</span></Link>
+              <SidebarMenuButton asChild isActive={pathname === "/settings"}>
+                <Link to="/settings"><Settings /> <span>Settings</span></Link>
               </SidebarMenuButton>
-              <SidebarMenuBadge>5</SidebarMenuBadge>
             </SidebarMenuItem>
-
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
-        <div className="px-2 text-xs text-muted-foreground">A simple shadcn sidebar</div>
+      <SidebarFooter className="p-4 border-t">
+        <div className="text-xs text-muted-foreground text-center font-medium">RoyalStay v1.0.0</div>
       </SidebarFooter>
     </Sidebar>
   );
